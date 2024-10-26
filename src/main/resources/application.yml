@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/durg_ms
+    driver-class-name: com.mysql.jdbc.Driver
+    username: root
+    password: akash12345
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    properties:
+      hibernate:
+        format_sql: true
+        #dialect: org.hibernate.dialect.MySQLDialect
+
+    show-sql: true
