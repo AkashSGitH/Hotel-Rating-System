@@ -6,14 +6,14 @@ import java.util.List;
 
 public interface UserService {
 
-    public User createUser(User user);
+    User createUser(User user);
 
-    public User getUser(String uid);
+    User getUser(String uid);
 
-    public List<User> getAllUsers();
+    List<User> getAllUsers();
 
-    public boolean deleteUser(String uid);
+    boolean deleteUser(String uid);
 
-    public User updateUser(User user);
+    User updateUser(User user);
 
 }
