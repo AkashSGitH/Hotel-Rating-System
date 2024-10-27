@@ -26,5 +26,5 @@ public class User {
     // other user properties
 
     @Transient // directs hibernate to not store it in database, bcoz we will get this from rating service ms
-    private List<Rating> ratings = new ArrayList<Rating>();
+    private List<Rating> ratings = new ArrayList<>();
 }
