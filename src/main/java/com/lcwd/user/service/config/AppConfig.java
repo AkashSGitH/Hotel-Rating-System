@@ -9,7 +9,7 @@ import org.springframework.web.client.RestTemplate;
 public class AppConfig {
 
     @Bean
-    @LoadBalanced
+    @LoadBalanced // this was used when using rest template to call the different microservices in our project
     public RestTemplate getRestTemplate() {
         return new RestTemplate();
     }
