@@ -9,4 +9,6 @@ public class Rating {
     private String hotelId;
     private int rating; // out of 5
     private String feedback;
+
+    private Hotel hotel;
 }
