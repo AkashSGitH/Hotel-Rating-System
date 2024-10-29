@@ -4,6 +4,7 @@ import com.lcwd.user.service.entities.Hotel;
 import com.lcwd.user.service.entities.Rating;
 import com.lcwd.user.service.entities.User;
 import com.lcwd.user.service.exceptions.ResourceNotFoundException;
+import com.lcwd.user.service.externalservices.HotelService;
 import com.lcwd.user.service.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,12 +27,18 @@ public class UserServiceImpl implements UserService {
 
     private final RestTemplate restTemplate;
 
+    private final HotelService hotelService;
+
+
     private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepo, RestTemplate restTemplate) {
+    public UserServiceImpl(UserRepository userRepo,
+                           RestTemplate restTemplate,
+                           HotelService hotelService) {
         this.userRepo = userRepo;
         this.restTemplate = restTemplate;
+        this.hotelService = hotelService;
     }
 
     @Override
@@ -51,26 +58,27 @@ public class UserServiceImpl implements UserService {
         // to do this we have different ways 1. RestTemplate 2. FeignClients
 
         Rating[] ratingsByUser = restTemplate.getForObject(
-                "http://localhost:8083/api/v1/ratings/" + user.getUid(), Rating[].class //change to User.class
+                "http://RATINGSERVICE/api/v1/ratings/" + user.getUid(), Rating[].class //change to User.class
         );
 
         List<Rating> ratingsList = Arrays.stream(ratingsByUser).toList();
 
         ratingsList.stream().map(rating -> {
             // api call to the hotel service to get the hotel
-            URI uri = URI.create("http://localhost:8082/api/v1/hotels/" + rating.getHotelId());
+//            URI uri = URI.create("http://HOTEL-SERVICE/api/v1/hotels/" + rating.getHotelId());
+//
+//            ResponseEntity<Hotel> hotelEntity = restTemplate.getForEntity(
+//                    uri, Hotel.class
+//            );
+//            Hotel hotel = hotelEntity.getBody();
 
-            ResponseEntity<Hotel> hotelEntity = restTemplate.getForEntity(
-                    uri, Hotel.class
-            );
-
-            Hotel hotel = hotelEntity.getBody();
+            Hotel hotel = hotelService.getHotel(rating.getHotelId());
 
             // set the hotel to rating
             rating.setHotel(hotel);
             // return the rating
             return rating;
-        }).toList();
+        }).collect(Collectors.toList());
 
         user.setRatings(ratingsList);
 
@@ -83,7 +91,7 @@ public class UserServiceImpl implements UserService {
 
         allUsers.forEach(user -> {
                     Rating[] ratingsByUser = restTemplate.getForObject(
-                            "http://localhost:8083/api/v1/ratings/" + user.getUid(), Rating[].class
+                            "http://RATINGSERVICE/api/v1/ratings/" + user.getUid(), Rating[].class
                     );      // calling the other microservices in this style makes it machine and port dependent;
                             // we need to make it dynamic by just calling the NAME of the microservice
 
@@ -91,7 +99,7 @@ public class UserServiceImpl implements UserService {
 
                     ratingsList.stream().map(rating -> {
                         // api call to the hotel service to get the hotel
-                        URI uri = URI.create("http://localhost:8082/api/v1/hotels/" + rating.getHotelId());
+                        URI uri = URI.create("http://HTOEL-SERVICE/api/v1/hotels/" + rating.getHotelId());
 
                         ResponseEntity<Hotel> hotelEntity = restTemplate.getForEntity(
                                 uri, Hotel.class
