@@ -99,7 +99,7 @@ public class UserServiceImpl implements UserService {
 
                     ratingsList.stream().map(rating -> {
                         // api call to the hotel service to get the hotel
-                        URI uri = URI.create("http://HTOEL-SERVICE/api/v1/hotels/" + rating.getHotelId());
+                        URI uri = URI.create("http://HOTEL-SERVICE/api/v1/hotels/" + rating.getHotelId());
 
                         ResponseEntity<Hotel> hotelEntity = restTemplate.getForEntity(
                                 uri, Hotel.class
