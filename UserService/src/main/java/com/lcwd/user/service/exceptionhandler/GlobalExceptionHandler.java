@@ -1,0 +1,22 @@
+package com.lcwd.user.service.exceptionhandler;
+
+import com.lcwd.user.service.exceptions.ResourceNotFoundException;
+import com.lcwd.user.service.payloads.ApiResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponse> handleResourceNotFoundException(ResourceNotFoundException rnfe) {
+        String errorMessage = rnfe.getMessage();
+
+        ApiResponse apiResponse = new ApiResponse(errorMessage, true, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(apiResponse, HttpStatus.NOT_FOUND);
+    }
+
+
+}
